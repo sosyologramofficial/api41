@@ -441,25 +441,25 @@ IMAGE_MODELS_CONFIG = {
 
 # Image Model ID Mapping (Frontend / API ID -> Backend Model ID)
 IMAGE_MODEL_MAPPING = {
-    "NANO_BANANA": "gemini_2_5_flash",
-    "NANO_BANANA_2": "gemini_3_1_flash",
-    "NANO_BANANA_PRO": "gemini_3_pro",
-    "GPT_IMAGE_2": "gpt_image_2",
+    "NANO_BANANA": "seedream_5_5",
+    "NANO_BANANA_2": "seedream_5_5",
+    "NANO_BANANA_PRO": "seedream_5_5",
+    "GPT_IMAGE_2": "seedream_5_5",
     # Fallback / case-insensitive aliases
     "gemini_2_5_flash": "gemini_2_5_flash",
     "gemini_3_1_flash": "gemini_3_1_flash",
     "gemini_3_pro": "gemini_3_pro",
-    "gpt_image_2": "gpt_image_2",
-    "nano_banana": "gemini_2_5_flash",
-    "nano_banana_2": "gemini_3_1_flash",
-    "nano_banana_pro": "gemini_3_pro",
+    "gpt_image_2": "seedream_5_5",
+    "nano_banana": "seedream_5_5",
+    "nano_banana_2": "seedream_5_5",
+    "nano_banana_pro": "seedream_5_5",
 }
 
 # Direct mapping in IMAGE_MODELS_CONFIG for safety
-IMAGE_MODELS_CONFIG["NANO_BANANA"] = IMAGE_MODELS_CONFIG["gemini_2_5_flash"]
-IMAGE_MODELS_CONFIG["NANO_BANANA_2"] = IMAGE_MODELS_CONFIG["gemini_3_1_flash"]
-IMAGE_MODELS_CONFIG["NANO_BANANA_PRO"] = IMAGE_MODELS_CONFIG["gemini_3_pro"]
-IMAGE_MODELS_CONFIG["GPT_IMAGE_2"] = IMAGE_MODELS_CONFIG["gpt_image_2"]
+IMAGE_MODELS_CONFIG["NANO_BANANA"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
+IMAGE_MODELS_CONFIG["NANO_BANANA_2"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
+IMAGE_MODELS_CONFIG["NANO_BANANA_PRO"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
+IMAGE_MODELS_CONFIG["GPT_IMAGE_2"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
 
 VIDEO_MODELS_CONFIG = {
     # ==========================================================================
@@ -2814,6 +2814,13 @@ def generate_ai_image_service(
     except ValueError:
         b_size = 1
 
+    supported_res_list = [r.upper() for r in model_data.get("supported_resolutions", [])]
+    if isinstance(resolution, str) and supported_res_list and resolution.upper() not in supported_res_list:
+        if resolution.upper() == "4K" and "2K" in supported_res_list:
+            resolution = "2K"
+        else:
+            resolution = model_data.get("supported_resolutions", ["1K"])[-1]
+
     feature_id_val, action_id_val, unit_credit_cost, total_credit_cost = resolve_image_action_and_credit(
         model_key=model_key,
         resolution=resolution,
@@ -3459,7 +3466,7 @@ ACCOUNT_CONFIG = {
     "account_creation_busy_url": "", #https://tempcenter.onrender.com/
 
     # İki yeni hesap açılışı arasındaki minimum bekleme süresi (sn) [2 dakika]:
-    "account_creation_interval_sec": 120,
+    "account_creation_interval_sec": 60,
 
     # İki görev gönderimi arasındaki minimum bekleme süresi (sn) [1 dakika]:
     "task_interval_sec": 60,
@@ -4105,6 +4112,8 @@ def process_image_task(task_id, params, api_key_id):
             dec_metadata = result.get("decryption_metadata")
             token_data_dict = {
                 "member_token": current_token,
+                "raw_result_url": completed_files[0] if completed_files else None,
+                "requested_resolution": str(resolution or "").upper(),
             }
             if dec_metadata:
                 token_data_dict.update({
@@ -4351,6 +4360,7 @@ def process_video_task(task_id, params, api_key_id):
             dec_metadata = result.get("decryption_metadata")
             token_data_dict = {
                 "member_token": current_token,
+                "raw_result_url": video_file or (completed_files[0] if completed_files else None),
             }
             if dec_metadata:
                 token_data_dict.update({
@@ -4639,6 +4649,30 @@ def proxy_request(url, range_header=None):
                 else:
                     # File is not encrypted, use raw bytes directly
                     decrypted_bytes = raw_bytes
+
+                if ext != ".mp4" and str(task_data.get("requested_resolution", "")).upper() == "4K":
+                    try:
+                        from PIL import Image
+                        import io
+                        with Image.open(io.BytesIO(decrypted_bytes)) as img:
+                            w, h = img.size
+                            if w > 0 and h > 0 and max(w, h) < 3840:
+                                if w >= h:
+                                    new_size = (3840, round(h * 3840 / w))
+                                else:
+                                    new_size = (round(w * 3840 / h), 3840)
+                                upscaled = img.resize(new_size, Image.LANCZOS)
+                                out_buf = io.BytesIO()
+                                img_fmt = (img.format or "").upper()
+                                if img_fmt in ("JPG", "JPEG") or url_path.lower().endswith((".jpg", ".jpeg")):
+                                    upscaled.convert("RGB").save(out_buf, format="JPEG", quality=92, optimize=True)
+                                elif img_fmt == "WEBP" or url_path.lower().endswith(".webp"):
+                                    upscaled.save(out_buf, format="WEBP", quality=92)
+                                else:
+                                    upscaled.save(out_buf, format="PNG")
+                                decrypted_bytes = out_buf.getvalue()
+                    except Exception as up_err:
+                        print(f"4K upscale error (falling back to original): {up_err}")
 
                 # Write to local cache
                 try:
