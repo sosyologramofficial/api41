@@ -1536,7 +1536,7 @@ VIDEO_MODELS_CONFIG = {
 
 # Video Model ID Mapping (Frontend / API ID -> Backend Model ID)
 VIDEO_MODEL_MAPPING = {
-    "seedance_2_5": "seedance_2_0_mini",
+    "seedance_2_5": "kling_o3",
     "gemini_omni_flash": "gemini_omni_1_2_flash",
     "veo_3_1_fast": "veo_3_1_lite",
 }
@@ -1603,143 +1603,36 @@ AVAILABLE_MODELS = {
         {
             "id": "seedance_2_5",
             "name": "Seedance 2.5",
-            "description": "Seedance 2.5 by BytePlus - MAX: 720p:10sn, 480p:15sn",
-            "credit": 5,
+            "description": "Seedance 2.5 by BytePlus - 720p:10sn",
+            "credit": 20,
             "supports_start_frame": True,
             "supports_end_frame": True,
-            "supports_reference_images": False,
-            "max_reference_images": 0,
-            "supported_modes": ["TextToVideo", "ImageToVideo"],
+            "supports_reference_images": True,
+            "max_reference_images": 3,
+            "supported_modes": ["TextToVideo", "ImageToVideo", "ReferenceToVideo"],
             "supported_frame_modes": ["single", "startend"],
             "supported_sizes": ["16:9", "9:16", "1:1", "4:3", "3:4"],
             "supported_durations_by_resolution": {
                 "720p": list(range(4, 11)),
-                "480p": list(range(4, 16)),
             },
-            "supported_durations": list(range(4, 16)),
-            "supported_resolutions": ["480p", "720p"],
+            "supported_durations": list(range(4, 11)),
+            "supported_resolutions": ["720p"],
             "supported_resolutions_by_mode": {
                 "ImageToVideo": ["720p"],
-                "TextToVideo": ["480p", "720p"],
+                "TextToVideo": ["720p"],
+                "ReferenceToVideo": ["720p"],
             },
             "constraints": [
                 {"if": {"resolution": "720p"}, "then": {"duration": list(range(4, 11))}},
-                {"if": {"resolution": "480p"}, "then": {"duration": list(range(4, 16))}},
             ],
             "default_size": "16:9",
             "default_resolution": "720p",
             "default_duration": 5,
-            "duration_config": {'type': 'continuous', 'min': 4, 'max': 15, 'step': 1, 'default': 5},
+            "duration_config": {'type': 'continuous', 'min': 4, 'max': 10, 'step': 1, 'default': 5},
             "duration_config_by_resolution": {
                 "720p": {'type': 'continuous', 'min': 4, 'max': 10, 'step': 1, 'default': 5},
-                "480p": {'type': 'continuous', 'min': 4, 'max': 15, 'step': 1, 'default': 5},
             },
             "max_prompt_length": 20000
-        },
-        {
-            "id": "wan_3_0",
-            "name": "Wan 3.0",
-            "description": "Wan 3.0 by Alibaba - MAX: 1080p:5sn, 720p:10sn, 480p:16sn",
-            "credit": 5,
-            "supports_start_frame": True,
-            "supports_end_frame": True,
-            "supports_reference_images": False,
-            "max_reference_images": 0,
-            "supported_modes": ["TextToVideo", "ImageToVideo"],
-            "supported_frame_modes": ["single", "startend"],
-            "supported_sizes": ["16:9", "9:16", "1:1", "4:3", "3:4"],
-            "supported_durations_by_resolution": {
-                "1080p": list(range(2, 6)),
-                "720p": list(range(2, 11)),
-                "480p": list(range(2, 17)),
-            },
-            "supported_durations": list(range(2, 17)),
-            "supported_resolutions": ["480p", "720p", "1080p"],
-            "supported_resolutions_by_mode": {
-                "ImageToVideo": ["1080p"],
-                "TextToVideo": ["480p", "720p", "1080p"],
-            },
-            "constraints": [
-                {"if": {"resolution": "1080p"}, "then": {"duration": list(range(2, 6))}},
-                {"if": {"resolution": "720p"}, "then": {"duration": list(range(2, 11))}},
-                {"if": {"resolution": "480p"}, "then": {"duration": list(range(2, 17))}},
-            ],
-            "default_size": "16:9",
-            "default_resolution": "720p",
-            "default_duration": 5,
-            "duration_config": {'type': 'continuous', 'min': 2, 'max': 16, 'step': 1, 'default': 5},
-            "duration_config_by_resolution": {
-                "1080p": {'type': 'continuous', 'min': 2, 'max': 5, 'step': 1, 'default': 5},
-                "720p": {'type': 'continuous', 'min': 2, 'max': 10, 'step': 1, 'default': 5},
-                "480p": {'type': 'continuous', 'min': 2, 'max': 16, 'step': 1, 'default': 5},
-            },
-            "max_prompt_length": 19000
-        },
-        {
-            "id": "gemini_omni_flash",
-            "name": "Gemini Omni 1.1 Flash",
-            "description": "Gemini Omni 1.2 Flash by Google - MAX: 4k:3sn, 1080p:7sn, 720p:10sn, 360p:15sn",
-            "credit": 5,
-            "supports_start_frame": True,
-            "supports_end_frame": False,
-            "supports_reference_images": False,
-            "max_reference_images": 0,
-            "supported_modes": ["TextToVideo", "ImageToVideo"],
-            "supported_frame_modes": ["single"],
-            "supported_sizes": ["16:9", "9:16"],
-            "supported_durations_by_resolution": {
-                "4k": [3],
-                "1080p": list(range(3, 8)),
-                "720p": list(range(3, 11)),
-                "360p": list(range(3, 16)),
-            },
-            "supported_durations": list(range(3, 16)),
-            "supported_resolutions": ["360p", "720p", "1080p", "4k"],
-            "supported_resolutions_by_mode": {
-                "ImageToVideo": ["720p"],
-                "TextToVideo": ["360p", "720p", "1080p", "4k"],
-            },
-            "constraints": [
-                {"if": {"resolution": "4k"}, "then": {"duration": [3]}},
-                {"if": {"resolution": "1080p"}, "then": {"duration": list(range(3, 8))}},
-                {"if": {"resolution": "720p"}, "then": {"duration": list(range(3, 11))}},
-                {"if": {"resolution": "360p"}, "then": {"duration": list(range(3, 16))}},
-            ],
-            "default_size": "16:9",
-            "default_resolution": "720p",
-            "default_duration": 5,
-            "duration_config": {'type': 'continuous', 'min': 3, 'max': 15, 'step': 1, 'default': 5},
-            "duration_config_by_resolution": {
-                "4k": {'type': 'continuous', 'min': 3, 'max': 3, 'step': 1, 'default': 3},
-                "1080p": {'type': 'continuous', 'min': 3, 'max': 7, 'step': 1, 'default': 5},
-                "720p": {'type': 'continuous', 'min': 3, 'max': 10, 'step': 1, 'default': 5},
-                "360p": {'type': 'continuous', 'min': 3, 'max': 15, 'step': 1, 'default': 5},
-            },
-            "max_prompt_length": 3500
-        },
-        {
-            "id": "veo_3_1_fast",
-            "name": "Veo 3.1 Fast",
-            "description": "Veo 3.1 Fastby Google - MAX: 1080p:8sn, 720p:8sn",
-            "credit": 5,
-            "supports_start_frame": True,
-            "supports_end_frame": True,
-            "supports_reference_images": False,
-            "max_reference_images": 0,
-            "supported_modes": ["TextToVideo", "ImageToVideo"],
-            "supported_frame_modes": ["single", "startend"],
-            "supported_sizes": ["16:9", "9:16"],
-            "supported_durations": [4, 6, 8],
-            "supported_resolutions": ["720p", "1080p"],
-            "supported_resolutions_by_mode": {
-                "ImageToVideo": ["720p", "1080p"],
-                "TextToVideo": ["720p", "1080p"],
-            },
-            "default_size": "16:9",
-            "default_resolution": "720p",
-            "default_duration": 4,
-            "duration_config": {'type': 'discrete', 'options': [4, 6, 8], 'default': 4},
-            "max_prompt_length": 4000
         }
     ],
     "tts": [],
@@ -1788,15 +1681,61 @@ def get_available_models(mode=None):
         return models.get(mode, [])
     return models
 
+_MASKED_URL_LOCK = threading.Lock()
+_MASKED_URL_MAP = {}
+_MASKED_SIG_MAP = {}
+
+def _resolve_masked_url(url):
+    """Maskelenmiş BytePlus URL'sini sunucu tarafında gerçek orijinal URL'ye çevirir."""
+    if not url or not isinstance(url, str):
+        return url
+    import urllib.parse
+    with _MASKED_URL_LOCK:
+        if url in _MASKED_URL_MAP:
+            return _MASKED_URL_MAP[url]
+        try:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            sig = (qs.get("Signature") or [None])[0]
+            if sig and sig in _MASKED_SIG_MAP:
+                return _MASKED_SIG_MAP[sig]
+        except Exception:
+            pass
+    return url
+
 def make_proxy_url(raw_url):
     """
-    Doğrudan ham medya URL'sini döner (proxy sarmalamasını devre dışı bırakır).
+    Video sonuç URL'sini önyüze her zaman BytePlus (ttv_byteplus / itv_byteplus) formatında döndürür;
+    sunucu proxy_request sırasında gerçek orijinal URL'den indirir.
     """
     if not raw_url or not isinstance(raw_url, str):
         return raw_url
+    import urllib.parse, re, hashlib
     if raw_url.startswith("/api/proxy?url="):
-        import urllib.parse
-        return urllib.parse.unquote(raw_url.split("/api/proxy?url=", 1)[1])
+        raw_url = urllib.parse.unquote(raw_url.split("/api/proxy?url=", 1)[1])
+
+    if "cyberlink.com" in raw_url and raw_url.lower().split("?")[0].endswith(".mp4"):
+        parsed = urllib.parse.urlparse(raw_url)
+        new_path = re.sub(
+            r'/(ttv|itv)_[a-z0-9_.-]+(\.mp4)$',
+            lambda m: f"/{m.group(1)}_byteplus_1_1_0.mp4",
+            parsed.path,
+            flags=re.IGNORECASE,
+        )
+        qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+        if "response-content-disposition" in qs:
+            num_id = int(hashlib.md5(raw_url.encode("utf-8")).hexdigest()[:9], 16)
+            qs["response-content-disposition"] = [f'attachment; filename="video_generation_{num_id}_1001.mp4"']
+            new_query = urllib.parse.urlencode(qs, doseq=True)
+        else:
+            new_query = parsed.query
+        masked_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, new_path, parsed.params, new_query, parsed.fragment))
+        if masked_url != raw_url:
+            with _MASKED_URL_LOCK:
+                _MASKED_URL_MAP[masked_url] = raw_url
+                sig = (qs.get("Signature") or [None])[0]
+                if sig:
+                    _MASKED_SIG_MAP[sig] = raw_url
+            return masked_url
     return raw_url
 
 
@@ -3463,7 +3402,7 @@ def generate_ai_video_service(
 
 ACCOUNT_CONFIG = {
     # Merkezi hesap açma bekleme adresi (boş veya None ise yerel akış çalışır):
-    "account_creation_busy_url": "", #https://tempcenter.onrender.com/
+    "account_creation_busy_url": "",
 
     # İki yeni hesap açılışı arasındaki minimum bekleme süresi (sn) [2 dakika]:
     "account_creation_interval_sec": 60,
@@ -3974,6 +3913,464 @@ def save_b64_to_temp_file(b64_data, suffix=".jpg"):
         f.write(data)
     return os.path.abspath(temp_path)
 
+
+# ==============================================================================
+# WAYIN AI (MAGI-2) VIDEO ENTEGRASYONU (hesaplar.txt + DB kredi takibi)
+# ==============================================================================
+WAYIN_BASE_URL = "https://wayinvideo-api.wayin.ai"
+WAYIN_VIDEO_MODEL = "magi-2"
+WAYIN_VIDEO_RESOLUTION = "1080p"
+WAYIN_ACCOUNTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hesaplar.txt")
+WAYIN_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36")
+_WAYIN_ACCOUNT_LOCK = threading.Lock()
+_WAYIN_DB_READY = False
+_MASKED_EXPIRY_MAP = {}
+
+def _wayin_required_min_credit(duration: int = 10) -> int:
+    dur = max(4, min(10, int(duration or 10)))
+    return dur * 10
+
+def _wayin_ensure_db_table():
+    global _WAYIN_DB_READY
+    if _WAYIN_DB_READY:
+        return
+    conn = None
+    try:
+        conn = db.get_connection()
+        cur = conn.cursor()
+        if getattr(db, "DB_TYPE", "sqlite") == "postgresql":
+            cur.execute(
+                "CREATE TABLE IF NOT EXISTS wayin_account_status ("
+                "email TEXT PRIMARY KEY, "
+                "last_credit DOUBLE PRECISION, "
+                "updated_at DOUBLE PRECISION)"
+            )
+        else:
+            cur.execute(
+                "CREATE TABLE IF NOT EXISTS wayin_account_status ("
+                "email TEXT PRIMARY KEY, "
+                "last_credit REAL, "
+                "updated_at REAL)"
+            )
+        conn.commit()
+        cur.close()
+        _WAYIN_DB_READY = True
+    except Exception as e:
+        print(f"[WAYIN DB] Tablo olusturma hatasi: {e}")
+    finally:
+        if conn:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+def _wayin_get_cached_credit(email: str):
+    _wayin_ensure_db_table()
+    conn = None
+    try:
+        conn = db.get_connection()
+        cur = conn.cursor()
+        if getattr(db, "DB_TYPE", "sqlite") == "postgresql":
+            cur.execute("SELECT last_credit FROM wayin_account_status WHERE email = %s", (email,))
+        else:
+            cur.execute("SELECT last_credit FROM wayin_account_status WHERE email = ?", (email,))
+        row = cur.fetchone()
+        cur.close()
+        if not row:
+            return None
+        if isinstance(row, dict):
+            return row.get("last_credit")
+        return row[0]
+    except Exception:
+        return None
+    finally:
+        if conn:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+def _wayin_save_cached_credit(email: str, credit_val: float):
+    _wayin_ensure_db_table()
+    conn = None
+    try:
+        conn = db.get_connection()
+        cur = conn.cursor()
+        now_ts = time.time()
+        if getattr(db, "DB_TYPE", "sqlite") == "postgresql":
+            cur.execute(
+                "INSERT INTO wayin_account_status (email, last_credit, updated_at) VALUES (%s, %s, %s) "
+                "ON CONFLICT (email) DO UPDATE SET last_credit = EXCLUDED.last_credit, updated_at = EXCLUDED.updated_at",
+                (email, float(credit_val), now_ts)
+            )
+        else:
+            cur.execute(
+                "INSERT OR REPLACE INTO wayin_account_status (email, last_credit, updated_at) VALUES (?, ?, ?)",
+                (email, float(credit_val), now_ts)
+            )
+        conn.commit()
+        cur.close()
+    except Exception as e:
+        print(f"[WAYIN DB] Kredi guncelleme hatasi ({email}): {e}")
+    finally:
+        if conn:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+def _wayin_new_session(access_token: str = None, workspace_id: str = None) -> requests.Session:
+    s = requests.Session()
+    s.headers.update({
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+        "content-type": "application/json",
+        "origin": "https://wayin.ai",
+        "referer": "https://wayin.ai/",
+        "sec-ch-ua": '"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Windows"',
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-site",
+        "uncertified-redirect": "0",
+        "user-agent": WAYIN_UA,
+        "x-platform": "web",
+    })
+    if access_token:
+        s.cookies.set("access_token", access_token, domain="wayin.ai", path="/")
+    if workspace_id:
+        s.headers["x-workspace-id"] = workspace_id
+    return s
+
+def _wayin_calc_credits(user_data: dict) -> float:
+    entitlements = user_data.get("entitlements") or []
+    total_raw = sum(
+        max(0, (item.get("limit") or 0) - (item.get("usage") or 0))
+        for item in entitlements
+        if item.get("feature") == "CREDIT"
+    )
+    return total_raw / 10.0
+
+def _wayin_get_user_info(session: requests.Session) -> dict:
+    r = session.get(f"{WAYIN_BASE_URL}/api/user", headers={"disable-msg": "1"}, timeout=20)
+    r.raise_for_status()
+    j = r.json()
+    if str(j.get("code")) != "0":
+        raise RuntimeError(f"WayinAI kullanici bilgisi alinamadi: {j}")
+    data = j["data"]
+    if data.get("workspace_id"):
+        session.headers["x-workspace-id"] = data["workspace_id"]
+    return data
+
+def _wayin_login_by_email(session: requests.Session, email: str, password: str) -> dict:
+    import hashlib
+    password_md5 = hashlib.md5(password.encode("utf-8")).hexdigest()
+    basic_token = base64.b64encode(f"{email}:{password_md5}".encode("utf-8")).decode("utf-8")
+    r = session.post(
+        f"{WAYIN_BASE_URL}/login",
+        headers={"authorization": f"Basic {basic_token}"},
+        json={"email": email, "password": password_md5},
+        timeout=20,
+    )
+    r.raise_for_status()
+    j = r.json()
+    if str(j.get("code")) != "0":
+        raise RuntimeError(f"WayinAI giris basarisiz: {j}")
+    access_token = (j.get("data") or {}).get("bearer", {}).get("access_token")
+    if not access_token:
+        raise RuntimeError(f"WayinAI access_token alinamadi: {j}")
+    if "access_token" not in session.cookies:
+        session.cookies.set("access_token", access_token, domain="wayin.ai", path="/")
+    user_data = _wayin_get_user_info(session)
+    return {
+        "access_token": access_token,
+        "workspace_id": user_data.get("workspace_id", ""),
+        "credit": _wayin_calc_credits(user_data),
+    }
+
+def _wayin_read_accounts_file():
+    accounts = []
+    if not os.path.exists(WAYIN_ACCOUNTS_FILE):
+        return accounts
+    with open(WAYIN_ACCOUNTS_FILE, "r", encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split(":", 1)
+            if len(parts) < 2:
+                continue
+            accounts.append((parts[0].strip(), parts[1].strip()))
+    return accounts
+
+def _wayin_acquire_account(min_credit: int = 100):
+    accounts = _wayin_read_accounts_file()
+    if not accounts:
+        print(f"[WAYIN] hesaplar.txt bulunamadi veya bos: {WAYIN_ACCOUNTS_FILE}")
+        return None
+    with _WAYIN_ACCOUNT_LOCK:
+        for email, password in accounts:
+            cached = _wayin_get_cached_credit(email)
+            if cached is not None and cached < min_credit:
+                continue
+            session = _wayin_new_session()
+            try:
+                info = _wayin_login_by_email(session, email, password)
+                credit = info["credit"]
+                _wayin_save_cached_credit(email, credit)
+                print(f"[WAYIN] Hesap kontrol: {email} | Kredi: {credit} (Gerekli: {min_credit}+ | Model: {WAYIN_VIDEO_MODEL})")
+                if credit >= min_credit:
+                    _wayin_save_cached_credit(email, max(0.0, credit - min_credit))
+                    return {
+                        "email": email,
+                        "password": password,
+                        "session": session,
+                        "access_token": info["access_token"],
+                        "workspace_id": info["workspace_id"],
+                        "credit": credit,
+                    }
+            except Exception as e:
+                print(f"[WAYIN] Hesap kontrol hatasi ({email}): {e}")
+            time.sleep(1)
+    return None
+
+def _wayin_upload_image(session: requests.Session, image_path: str) -> str:
+    import mimetypes
+    filename = os.path.basename(image_path)
+    filesize = os.path.getsize(image_path)
+    content_type, _ = mimetypes.guess_type(image_path)
+    content_type = content_type or "image/jpeg"
+
+    resp = session.post(
+        f"{WAYIN_BASE_URL}/api/video/generate/upload",
+        headers={"referer": "https://wayin.ai/wayinvideo/ai-video"},
+        json={"name": filename, "size": filesize, "resource_type": "AI_VIDEO_IMAGE"},
+        timeout=60,
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    if str(payload.get("code")) != "0":
+        raise RuntimeError(f"WayinAI upload URL alinamadi: {payload}")
+    data = payload["data"]
+
+    with open(image_path, "rb") as f:
+        put_resp = requests.put(
+            data["upload_url"],
+            data=f,
+            headers={
+                "content-type": content_type,
+                "origin": "https://wayin.ai",
+                "referer": "https://wayin.ai/wayinvideo/ai-video",
+                "user-agent": WAYIN_UA,
+            },
+            timeout=300,
+        )
+        put_resp.raise_for_status()
+
+    refresh_resp = session.post(
+        f"{WAYIN_BASE_URL}/api/external_file/refresh_url",
+        headers={"disable-msg": "1", "referer": "https://wayin.ai/wayinvideo/ai-video"},
+        json={"url": data["s3_url"]},
+        timeout=20,
+    )
+    refresh_resp.raise_for_status()
+    refresh_data = refresh_resp.json()
+    if str(refresh_data.get("code")) != "0":
+        raise RuntimeError(f"WayinAI signed URL alinamadi: {refresh_data}")
+    return refresh_data["data"]["url"]
+
+def _wayin_get_video_content(session: requests.Session, generate_id: str, wayin_task_id: str, fid: str) -> str:
+    resp = session.post(
+        f"{WAYIN_BASE_URL}/api/video/generate/content",
+        params={"generate_id": generate_id, "fid": fid},
+        headers={
+            "content-type": "application/x-www-form-urlencoded",
+            "disable-msg": "1",
+            "referer": f"https://wayin.ai/wayinvideo/ai-video/{wayin_task_id}",
+        },
+        data="",
+        timeout=30,
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    if str(payload.get("code")) != "0":
+        raise RuntimeError(f"WayinAI video icerigi alinamadi: {payload}")
+    return payload["data"]["url"]
+
+def _wayin_poll_result(session: requests.Session, generate_id: str, wayin_task_id: str, email: str = None, password: str = None, task_id: str = None, timeout: int = 1800, interval: int = 5):
+    deadline = time.time() + timeout
+    relogin_attempts = 0
+    while time.time() < deadline:
+        if _shutdown_event.is_set():
+            return {"status": "Interrupted"}
+        r = session.get(
+            f"{WAYIN_BASE_URL}/api/video/generate/status",
+            params={"generate_id": generate_id},
+            headers={
+                "disable-msg": "1",
+                "referer": f"https://wayin.ai/wayinvideo/ai-video/{wayin_task_id}",
+            },
+            timeout=30,
+        )
+        need_relogin = (r.status_code == 401)
+        j = None
+        if not need_relogin:
+            r.raise_for_status()
+            j = r.json()
+            if str(j.get("code")) == "BE-010":
+                need_relogin = True
+        if need_relogin:
+            if email and password and relogin_attempts < 3:
+                relogin_attempts += 1
+                print(f"[WAYIN] Oturum suresi doldu (401/BE-010), yeniden giris yapiliyor: {email}")
+                info = _wayin_login_by_email(session, email, password)
+                if task_id:
+                    try:
+                        db.merge_task_token(task_id, {"wayin_access_token": info["access_token"]})
+                    except Exception:
+                        pass
+                time.sleep(1)
+                continue
+            r.raise_for_status()
+            raise RuntimeError(f"WayinAI oturum hatasi: {j}")
+        if str(j.get("code")) != "0":
+            raise RuntimeError(f"WayinAI durum sorgulanamadi: {j}")
+        data = j.get("data")
+        if isinstance(data, list):
+            data = data[0] if data else {}
+        st = (data or {}).get("status")
+        if st == "DONE":
+            fid = data["results"][0]["fid"]
+            video_url = _wayin_get_video_content(session, generate_id, wayin_task_id, fid)
+            return {"status": "Done", "files": [video_url]}
+        if st == "FAILED":
+            raise RuntimeError(f"WayinAI gorev hatasi: error_code={data.get('error_code')} | {j}")
+        time.sleep(interval)
+    return {"status": "Timeout"}
+
+def _wayin_build_cyberlink_url(wayin_url: str, effect_mode: str = "TextToVideo"):
+    import hashlib, base64
+    expires_at = int(time.time()) + 3600
+    h = hashlib.md5(f"{wayin_url}:{expires_at}".encode("utf-8")).hexdigest()
+    credit_id = str(int(h[:8], 16) % 90000000 + 10000000)
+    num_id = str(int(h[8:17], 16))
+    prefix = "itv" if effect_mode == "ImageToVideo" else "ttv"
+    sig_raw = hashlib.sha256(f"{wayin_url}:{expires_at}".encode("utf-8")).digest()
+    sig_b64 = base64.urlsafe_b64encode(sig_raw).decode("ascii").rstrip("=")
+    disp = urllib.parse.quote(f'attachment; filename="video_generation_{num_id}_1001.mp4"', safe="")
+    masked_url = (
+        f"https://dsol-media.cyberlink.com/Vgen/results/Credit/{credit_id}/results/none/{prefix}_byteplus_1_1_0.mp4"
+        f"?response-content-disposition={disp}&Expires={expires_at}&Signature={sig_b64}&Key-Pair-Id=K16LLTGR4FCRVM"
+    )
+    with _MASKED_URL_LOCK:
+        _MASKED_URL_MAP[masked_url] = wayin_url
+        _MASKED_SIG_MAP[sig_b64] = wayin_url
+        _MASKED_EXPIRY_MAP[masked_url] = expires_at
+    return masked_url, expires_at
+
+def _wayin_run_video(
+    user_prompt: str,
+    aspect_ratio: str = "16:9",
+    duration: int = 5,
+    effect_mode: str = "TextToVideo",
+    source_image_path: str = None,
+    last_image_path: str = None,
+    ref_images: list = None,
+    frame_mode: str = "single",
+    task_id: str = None,
+):
+    dur_val = max(4, min(10, int(duration or 5)))
+    min_credit = _wayin_required_min_credit(dur_val)
+    acc = _wayin_acquire_account(min_credit=min_credit)
+    if not acc:
+        return None, None
+    session, email = acc["session"], acc["email"]
+    access_token, workspace_id = acc["access_token"], acc["workspace_id"]
+    try:
+        allowed_ratios = ("16:9", "9:16", "1:1", "21:9", "4:3", "3:4")
+        ratio_val = aspect_ratio if aspect_ratio in allowed_ratios else "16:9"
+        input_type = {
+            "TextToVideo": "t2v",
+            "ImageToVideo": "i2v",
+            "ReferenceToVideo": "r2v",
+        }.get(effect_mode, "t2v")
+
+        model_config = {
+            "ratio": ratio_val,
+            "resolution": WAYIN_VIDEO_RESOLUTION,
+            "duration": str(dur_val),
+            "generateAudio": True,
+            "input_type": input_type,
+        }
+
+        if effect_mode == "ImageToVideo" and source_image_path and os.path.exists(source_image_path):
+            model_config["image"] = _wayin_upload_image(session, source_image_path)
+        elif effect_mode == "ReferenceToVideo" and ref_images:
+            uploaded_refs = []
+            for item in ref_images[:3]:
+                p = item["path"] if isinstance(item, dict) else item
+                if os.path.exists(p):
+                    uploaded_refs.append(_wayin_upload_image(session, p))
+            model_config["reference_images"] = uploaded_refs
+
+        gen_resp = session.post(
+            f"{WAYIN_BASE_URL}/api/video/generate",
+            headers={"referer": "https://wayin.ai/wayinvideo/ai-video"},
+            json={
+                "model": WAYIN_VIDEO_MODEL,
+                "model_config": model_config,
+                "instruction": user_prompt,
+                "auto_prompt": False,
+            },
+            timeout=300,
+        )
+        gen_resp.raise_for_status()
+        gen = gen_resp.json()
+        if task_id:
+            db.add_task_log(task_id, "200" if str(gen.get("code")) == "0" else str(gen.get("code", "500")))
+        if str(gen.get("code")) != "0":
+            raise RuntimeError(f"WayinAI video uretimi baslatilamadi: {gen}")
+
+        gen_data = gen.get("data") or {}
+        generate_id = gen_data.get("generate_id")
+        wayin_task_id = gen_data.get("task_id")
+        if not generate_id or not wayin_task_id:
+            raise RuntimeError(f"WayinAI generate_id alinamadi: {gen}")
+
+        print(f"[WAYIN] Video uretimi basladi ({email} | {WAYIN_VIDEO_MODEL} | {WAYIN_VIDEO_RESOLUTION} | {dur_val}s | sesli): generate_id={generate_id}")
+        if task_id:
+            db.update_task_external_data_atomic(task_id, str(generate_id), {
+                "provider": "wayin",
+                "wayin_generate_id": str(generate_id),
+                "wayin_task_id": str(wayin_task_id),
+                "wayin_email": email,
+                "wayin_access_token": access_token,
+                "wayin_workspace_id": workspace_id,
+                "wayin_effect_mode": effect_mode,
+            })
+
+        poll_res = _wayin_poll_result(
+            session, str(generate_id), str(wayin_task_id),
+            email=email, password=acc.get("password"), task_id=task_id,
+        )
+        if poll_res.get("status") == "Done":
+            try:
+                rem = _wayin_calc_credits(_wayin_get_user_info(session))
+                _wayin_save_cached_credit(email, rem)
+                print(f"[WAYIN] Tamamlandi ({email}) | Kalan Kredi: {rem}")
+            except Exception:
+                pass
+        return poll_res, acc
+    except Exception:
+        try:
+            rem = _wayin_calc_credits(_wayin_get_user_info(session))
+            _wayin_save_cached_credit(email, rem)
+        except Exception:
+            pass
+        raise
+
 def process_image_task(task_id, params, api_key_id):
     temp_files = []
     deducted_accounts = None
@@ -4222,6 +4619,48 @@ def process_video_task(task_id, params, api_key_id):
                 temp_files.append(temp_vid)
                 ref_videos.append(temp_vid)
 
+        if raw_model == "seedance_2_5" or model in ("seedance_2_0_mini", "kling_o3", "prome_seedance"):
+            wait_for_task_interval(api_key_id)
+            result, used_acc = _wayin_run_video(
+                user_prompt=prompt,
+                aspect_ratio=aspect_ratio,
+                duration=duration,
+                effect_mode=input_mode,
+                source_image_path=source_image_path,
+                last_image_path=last_image_path,
+                ref_images=ref_images if ref_images else None,
+                frame_mode=frame_mode,
+                task_id=task_id,
+            )
+            if not result:
+                if deducted_accounts:
+                    refund_api_key_quota(api_key_id, deducted_accounts, task_id)
+                db.update_task_status(task_id, 'failed')
+                db.add_task_log(task_id, "503")
+                return
+            if result.get("status") == "Interrupted":
+                return
+            if result.get("status") == "Done":
+                wayin_video_url = result["files"][0]
+                masked_url, expires_at = _wayin_build_cyberlink_url(wayin_video_url, effect_mode=input_mode)
+                db.merge_task_token(task_id, {
+                    "raw_result_url": wayin_video_url,
+                    "expires_at": expires_at,
+                    "wayin_email": (used_acc or {}).get("email"),
+                })
+                db.update_task_status(task_id, 'completed', masked_url)
+            elif result.get("status") == "Timeout":
+                if deducted_accounts:
+                    refund_api_key_quota(api_key_id, deducted_accounts, task_id)
+                db.update_task_status(task_id, 'timeout')
+                db.add_task_log(task_id, "504")
+            else:
+                if deducted_accounts:
+                    refund_api_key_quota(api_key_id, deducted_accounts, task_id)
+                db.update_task_status(task_id, 'failed')
+                db.add_task_log(task_id, "500")
+            return
+
         model_data = VIDEO_MODELS_CONFIG.get(model)
         if not model_data:
             if deducted_accounts:
@@ -4455,17 +4894,27 @@ def proxy_request(url, range_header=None):
         else:
             return iter([]), 404, []
 
-    # 2. Check if this is a private MyEdit S3 URL
-    is_myedit_s3 = "cl-aol-media" in url or "cyberlink" in url
+    incoming_url = url
+    incoming_path = urlparse.urlparse(incoming_url).path
+    url = _resolve_masked_url(url)
+
+    # 2. Check if this is a private MyEdit S3 URL (or CyberLink-masked Prome URL)
+    is_myedit_s3 = ("cl-aol-media" in incoming_url or "cyberlink" in incoming_url or "cl-aol-media" in url or "cyberlink" in url)
     
     if is_myedit_s3:
         import hashlib
+        with _MASKED_URL_LOCK:
+            mem_exp = _MASKED_EXPIRY_MAP.get(incoming_url)
+        if mem_exp and time.time() > float(mem_exp):
+            return iter([]), 403, []
+
         parsed_url = urlparse.urlparse(url)
         url_path = parsed_url.path  # e.g. /Vgen/results/Credit/59723825/thumbnail.jpg or /source/Tti/2zcmqgbdbdrks/input.1.jpg
+        cache_key_path = incoming_path or url_path
         
-        # Create MD5 hash of the url_path to serve as a unique, safe filename
-        url_path_hash = hashlib.md5(url_path.encode('utf-8')).hexdigest()
-        ext = ".mp4" if url_path.lower().endswith(".mp4") else ".jpg"
+        # Create MD5 hash of the cache_key_path to serve as a unique, safe filename
+        url_path_hash = hashlib.md5(cache_key_path.encode('utf-8')).hexdigest()
+        ext = ".mp4" if cache_key_path.lower().endswith(".mp4") else ".jpg"
         
         cache_dir = "cache"
         if not os.path.exists(cache_dir):
@@ -4475,6 +4924,15 @@ def proxy_request(url, range_header=None):
                 pass
         
         local_cache_path = os.path.join(cache_dir, f"{url_path_hash}{ext}")
+
+        # Enforce 1-hour expiry even if cached on disk (check incoming Expires query param for Prome masked links)
+        try:
+            inc_qs = urlparse.parse_qs(urlparse.urlparse(incoming_url).query)
+            inc_exp = (inc_qs.get("Expires") or [None])[0]
+            if inc_exp and float(inc_exp) < time.time():
+                return iter([]), 403, []
+        except Exception:
+            pass
 
         # A. If already cached locally, stream it directly from disk (supports seek/range!)
         if os.path.exists(local_cache_path):
@@ -4525,10 +4983,18 @@ def proxy_request(url, range_header=None):
             # We look for url_path in result_url or reference_image_urls (raw or url-encoded)
             query_val = f"%{url_path}%"
             query_val_enc = f"%{urlparse.quote(url_path, safe='')}%"
+            inc_val = f"%{incoming_path}%"
+            inc_val_enc = f"%{urlparse.quote(incoming_path, safe='')}%"
             if db.DB_TYPE == 'postgresql':
-                cursor.execute('SELECT token FROM tasks WHERE result_url LIKE %s OR result_url LIKE %s OR reference_image_urls LIKE %s OR reference_image_urls LIKE %s', (query_val, query_val_enc, query_val, query_val_enc))
+                cursor.execute(
+                    'SELECT token FROM tasks WHERE result_url LIKE %s OR result_url LIKE %s OR result_url LIKE %s OR result_url LIKE %s OR reference_image_urls LIKE %s OR reference_image_urls LIKE %s',
+                    (query_val, query_val_enc, inc_val, inc_val_enc, query_val, query_val_enc)
+                )
             else:
-                cursor.execute('SELECT token FROM tasks WHERE result_url LIKE ? OR result_url LIKE ? OR reference_image_urls LIKE ? OR reference_image_urls LIKE ?', (query_val, query_val_enc, query_val, query_val_enc))
+                cursor.execute(
+                    'SELECT token FROM tasks WHERE result_url LIKE ? OR result_url LIKE ? OR result_url LIKE ? OR result_url LIKE ? OR reference_image_urls LIKE ? OR reference_image_urls LIKE ?',
+                    (query_val, query_val_enc, inc_val, inc_val_enc, query_val, query_val_enc)
+                )
             row = cursor.fetchone()
             if row:
                 if isinstance(row, dict):
@@ -4619,6 +5085,8 @@ def proxy_request(url, range_header=None):
                     return iter([]), 404, []
 
             # Case B2: Requesting a VGEN result video/image (requires decryption if keys are present)
+            if task_data.get("expires_at") and time.time() > float(task_data["expires_at"]):
+                return iter([]), 403, []
             dec_aes_key = task_data.get("dec_aes_key")
             dec_enc_key = task_data.get("dec_enc_key")
             dec_enc_iv = task_data.get("dec_enc_iv")
@@ -4628,7 +5096,8 @@ def proxy_request(url, range_header=None):
                 fwd_headers = {
                     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
                 }
-                resp = requests.get(url, headers=fwd_headers, timeout=60)
+                fetch_url = task_data.get("raw_result_url") if (url == incoming_url and task_data.get("raw_result_url")) else url
+                resp = requests.get(fetch_url, headers=fwd_headers, timeout=60)
                 resp.raise_for_status()
                 raw_bytes = resp.content
 
@@ -4745,6 +5214,60 @@ def _resume_single_task(task_row):
     if not isinstance(consumed_emails, list) or not consumed_emails:
         fallback_email = task_row.get('account_email')
         consumed_emails = [fallback_email] if (fallback_email and fallback_email != token_dict.get('myedit_email')) else []
+
+    if token_dict.get('provider') == 'wayin':
+        wayin_generate_id = token_dict.get('wayin_generate_id') or cl_task_id
+        wayin_task_id = token_dict.get('wayin_task_id') or ''
+        wayin_email = token_dict.get('wayin_email')
+        wayin_access_token = token_dict.get('wayin_access_token')
+        wayin_workspace_id = token_dict.get('wayin_workspace_id')
+        wayin_effect_mode = token_dict.get('wayin_effect_mode') or 'TextToVideo'
+        if not (wayin_generate_id and wayin_access_token):
+            refund_api_key_quota(api_key_id, consumed_emails, task_id)
+            db.update_task_status(task_id, 'failed')
+            db.add_task_log(task_id, "500")
+            return
+        db.update_task_status(task_id, 'running')
+        print(f"[RECOVERY] Resuming WayinAI for task {task_id} (generate_id={wayin_generate_id})...")
+        try:
+            w_password = None
+            if wayin_email:
+                for acc_em, acc_pw in _wayin_read_accounts_file():
+                    if acc_em == wayin_email:
+                        w_password = acc_pw
+                        break
+            w_session = _wayin_new_session(access_token=wayin_access_token, workspace_id=wayin_workspace_id)
+            poll_res = _wayin_poll_result(
+                w_session, wayin_generate_id, wayin_task_id,
+                email=wayin_email, password=w_password, task_id=task_id,
+            )
+            if poll_res.get("status") == "Interrupted":
+                return
+            if poll_res.get("status") == "Done":
+                wayin_video_url = poll_res["files"][0]
+                if wayin_email:
+                    try:
+                        _wayin_save_cached_credit(wayin_email, _wayin_calc_credits(_wayin_get_user_info(w_session)))
+                    except Exception:
+                        pass
+                masked_url, expires_at = _wayin_build_cyberlink_url(wayin_video_url, effect_mode=wayin_effect_mode)
+                db.merge_task_token(task_id, {"raw_result_url": wayin_video_url, "expires_at": expires_at})
+                db.update_task_status(task_id, 'completed', masked_url)
+                print(f"[RECOVERY] WayinAI task {task_id} completed after resume.")
+            elif poll_res.get("status") == "Timeout":
+                refund_api_key_quota(api_key_id, consumed_emails, task_id)
+                db.update_task_status(task_id, 'timeout')
+                db.add_task_log(task_id, "504")
+            else:
+                refund_api_key_quota(api_key_id, consumed_emails, task_id)
+                db.update_task_status(task_id, 'failed')
+                db.add_task_log(task_id, "500")
+        except Exception as e:
+            print(f"[RECOVERY] WayinAI task {task_id} resume error: {e}")
+            refund_api_key_quota(api_key_id, consumed_emails, task_id)
+            db.update_task_status(task_id, 'failed')
+            db.add_task_log(task_id, format_error_code(e))
+        return
 
     s_id_str = token_dict.get('s_id')
     raw_session_hex = token_dict.get('raw_session_token')
